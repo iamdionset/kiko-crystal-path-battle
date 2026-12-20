@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIKO — Crystal Path Battle Edition · Synodic Games</title>
+<meta name="description" content="KIKO the pearlescent cyber-fox in an RPG battle on the Crystal Path. An NFT-style collectible presentation by Synodic Games — not minted, not on any blockchain.">
+<meta property="og:title" content="KIKO — Crystal Path Battle Edition">
+<meta property="og:description" content="The Guardian of the Vapor-Garden steps onto the Crystal Path. Play the RPG battle.">
+<meta property="og:image" content="assets/battle.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#3b2560;--violet:#6d4fa1;--pink:#ff8fc7;--cyan:#39d8d2;--mint:#b9f4ec;--gold:#f2c14e;--paper:#fffafd}
+body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink);
+background:linear-gradient(180deg,#241445 0,#4a2a72 34%,#8a5aa8 62%,#f7c8dd 100%);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 70px;position:relative;z-index:2}
+.petal{position:fixed;top:-4vh;border-radius:80% 0 80% 0;opacity:.75;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) rotate(340deg)}}
+header{text-align:center;color:#fff;padding:18px 0 8px}
+.kicker{letter-spacing:.34em;font-size:12px;font-weight:700;color:var(--mint);text-transform:uppercase}
+h1{font-size:clamp(56px,11vw,118px);line-height:.95;font-weight:900;letter-spacing:.04em;
+background:linear-gradient(92deg,#fff,#ffd7ec 35%,#a9f2ec 65%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 4px 22px rgba(255,143,199,.45))}
+.sub{font-size:clamp(17px,3vw,24px);font-weight:700;color:#ffe9f5}
+.edition{display:inline-block;margin-top:14px;padding:8px 18px;border:2px solid var(--gold);border-radius:999px;
+color:#fff3d6;font-weight:800;letter-spacing:.14em;font-size:13px;background:rgba(36,20,69,.45)}
+.honest{max-width:760px;margin:16px auto 0;color:#efe6ff;font-size:14.5px;line-height:1.55;background:rgba(36,20,69,.42);
+border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 18px}
+.honest b{color:#ffe9a8}
+.hero{margin-top:26px;border-radius:28px;overflow:hidden;position:relative;border:3px solid rgba(255,255,255,.65);
+box-shadow:0 24px 70px rgba(20,8,45,.55)}
+.hero img{width:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 46%,transparent 60%);
+background-size:250% 100%;animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+.hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,22px);
+background:linear-gradient(transparent,rgba(36,20,69,.78));text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 4px}
+.chip{background:rgba(255,255,255,.92);border:2px solid #e9d8ff;color:var(--violet);font-weight:800;font-size:13px;
+padding:8px 14px;border-radius:999px}
+.chip span{color:#c24d8f}
+.grid{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:26px;margin-top:30px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card3d{perspective:1100px}
+.tilt{border-radius:24px;overflow:hidden;box-shadow:0 22px 55px rgba(20,8,45,.5);transition:transform .25s ease;position:relative;background:#fff}
+.tilt img{width:100%;display:block}
+.tilt::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.45) 48%,transparent 65%);
+mix-blend-mode:screen;pointer-events:none}
+.panel{background:rgba(255,250,253,.96);border-radius:26px;padding:26px;box-shadow:0 18px 45px rgba(20,8,45,.38)}
+.panel h2{font-size:clamp(24px,4vw,34px);line-height:1.15;margin-bottom:8px}
+.panel p{line-height:1.65;color:#57417d;margin-bottom:12px}
+.quote{font-size:19px;font-style:italic;color:#a03d7c;font-weight:700}
+.stat{margin:14px 0}
+.stat label{display:flex;justify-content:space-between;font-weight:900;margin-bottom:6px}
+.bar{height:16px;border-radius:999px;background:#eadffb;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),#7de8c3);width:0;transition:width 1.2s ease}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:560px){.moves{grid-template-columns:1fr}}
+.move{border:2px solid #ecd9ff;background:linear-gradient(180deg,#fff,#fdf2fa);border-radius:18px;padding:14px}
+.move b{display:block;font-size:16px}
+.move small{color:#7a5fa3;line-height:1.45;display:block;margin-top:4px}
+.move em{font-style:normal;font-weight:900;color:#c24d8f;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+section{margin-top:34px}
+.sec-title{text-align:center;color:#fff;font-size:clamp(28px,5vw,44px);font-weight:900;text-shadow:0 3px 18px rgba(36,20,69,.6)}
+.sec-sub{text-align:center;color:#ffe9f5;font-weight:700;margin:6px auto 20px;max-width:680px;line-height:1.55}
+/* Battle */
+.arena{position:relative;border-radius:28px;overflow:hidden;border:3px solid rgba(255,255,255,.7);box-shadow:0 24px 70px rgba(20,8,45,.55);min-height:430px}
+.arena-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.arena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,20,69,.18),transparent 35%,rgba(36,20,69,.34))}
+.fighter{position:absolute;z-index:3;text-align:center;width:34%;max-width:300px;transition:transform .35s ease}
+.fighter img{width:100%;filter:drop-shadow(0 14px 18px rgba(36,20,69,.45))}
+#kikoFighter{left:5%;bottom:9%}
+#enemyFighter{right:5%;bottom:13%}
+#enemyFighter img{border-radius:46% 54% 52% 48%/58% 58% 42% 42%;border:3px solid rgba(255,255,255,.55)}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.dash{transform:translateX(46%) scale(1.06)!important}
+.dash-back{transform:translateX(-30%) scale(1.05)!important}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px) rotate(-3deg)}60%{transform:translateX(10px) rotate(3deg)}}
+.glowpulse img{filter:drop-shadow(0 0 34px #7df3ff) drop-shadow(0 14px 18px rgba(36,20,69,.45))}
+.hud{position:absolute;z-index:4;top:16px;width:min(300px,42vw);background:rgba(36,20,69,.78);color:#fff;border:2px solid rgba(255,255,255,.55);
+border-radius:18px;padding:12px 14px;backdrop-filter:blur(4px)}
+.hud.kiko{left:16px}.hud.enemy{right:16px;text-align:right}
+.hud b{font-size:16px;letter-spacing:.04em}.hud small{display:block;color:#d9ccff;font-weight:700;margin:2px 0 8px}
+.hp{height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.hp i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#5eead4,#a7f3d0);transition:width .6s ease}
+.hud.enemy .hp i{background:linear-gradient(90deg,#c084fc,#f0abfc)}
+.hpnum{font-size:12px;font-weight:900;margin-top:5px;color:#ffe9f5}
+.bloom{height:9px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:7px}
+.bloom i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .5s ease}
+.battle-ui{margin-top:16px;background:rgba(255,250,253,.97);border-radius:24px;padding:20px;box-shadow:0 18px 45px rgba(20,8,45,.38)}
+#log{min-height:52px;font-size:17px;line-height:1.55;font-weight:700;color:var(--ink);background:#f7efff;border:2px solid #e4d2ff;border-radius:16px;padding:13px 16px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:14px}
+@media(max-width:760px){.actions{grid-template-columns:1fr 1fr}.arena{min-height:360px}}
+button{font:inherit;cursor:pointer;border:none;border-radius:16px;padding:14px 10px;font-weight:900;color:#fff;
+background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 8px 20px rgba(139,92,246,.35);transition:transform .15s,filter .15s}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}
+button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+button small{display:block;font-weight:700;font-size:11.5px;opacity:.92;margin-top:3px}
+button.heal{background:linear-gradient(135deg,#14b8a6,#38bdf8)}
+button.big{background:linear-gradient(135deg,#f59e0b,#ec4899)}
+.utility{display:flex;gap:11px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.utility button{background:rgba(36,20,69,.88);padding:11px 20px;font-size:14px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:720px){.items{grid-template-columns:1fr}}
+.item{background:rgba(255,250,253,.96);border-radius:24px;overflow:hidden;box-shadow:0 18px 45px rgba(20,8,45,.38)}
+.item img{width:100%;height:250px;object-fit:cover;display:block}
+.item div{padding:20px}.item h3{font-size:22px;margin-bottom:6px}.item p{line-height:1.6;color:#57417d}
+.rarity{color:#c24d8f;font-weight:900;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+.origin{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+@media(max-width:720px){.origin{grid-template-columns:1fr}}
+.origin figure{border-radius:24px;overflow:hidden;box-shadow:0 18px 45px rgba(20,8,45,.42);position:relative}
+.origin img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+.origin figcaption{position:absolute;bottom:0;left:0;right:0;padding:34px 18px 14px;color:#fff;font-weight:800;background:linear-gradient(transparent,rgba(36,20,69,.8))}
+.lore{background:rgba(255,250,253,.96);border-radius:26px;padding:28px;box-shadow:0 18px 45px rgba(20,8,45,.38)}
+.lore p{line-height:1.75;color:#57417d;margin-bottom:14px;font-size:16.5px}
+.lore b{color:var(--ink)}
+footer{text-align:center;color:#fff;margin-top:44px;line-height:1.7;font-weight:700}
+footer .mark{font-size:26px;letter-spacing:.22em;font-weight:900}
+footer small{color:#eadcff}
+</style></head><body>
+<div class="wrap">
+<header>
+<div class="kicker">Synodic Games Presents</div>
+<h1>KIKO</h1>
+<div class="sub">The Pearlescent Cyber-Fox · Guardian of the Vapor-Garden</div>
+<div><span class="edition">✦ CRYSTAL PATH BATTLE EDITION ✦</span></div>
+<p class="honest"><b>NFT-style collectible presentation — honestly labeled.</b> This is a digital character artifact page in the style of an NFT collectible. It is <b>not minted, not on any blockchain</b>, and carries no sale or ownership claim. It is a playable piece of the Pink Lemonade Panda world.</p>
+</header>
+
+<figure class="hero"><img src="assets/battle.webp" alt="KIKO in an RPG battle against the Static Sprite on the Crystal Path">
+<figcaption>⚔️ RPG Battle — KIKO vs. the Static Sprite, on the Crystal Path</figcaption></figure>
+
+<div class="chips">
+<span class="chip">Species <span>Pearlescent Cyber-Fox</span></span>
+<span class="chip">Home <span>The Vapor-Garden</span></span>
+<span class="chip">Arena <span>Crystal Path</span></span>
+<span class="chip">Role <span>Guardian · Playable Hero</span></span>
+<span class="chip">Crew <span>PLP · KIKO · Sippy · Sprout</span></span>
+<span class="chip">Edition <span>Crystal Path Battle</span></span>
+</div>
+
+<div class="grid">
+<div class="card3d"><div class="tilt" id="tilt"><img src="assets/card.webp" alt="KIKO collectible character card"></div></div>
+<div class="panel">
+<h2>The Original Level</h2>
+<p class="quote">“The garden was glowing before anyone arrived.”</p>
+<p>KIKO was the first hero of the Vapor-Garden — the pearlescent fox who lit the floating islands, the fiber-optic cherry trees, and the crystal path before Pink Lemonade Panda ever arrived. Now she stands with the crew as its guardian and second playable hero.</p>
+<div class="stat"><label><span>Glow</span><span>99</span></label><div class="bar"><i data-w="99"></i></div></div>
+<div class="stat"><label><span>Wonder</span><span>96</span></label><div class="bar"><i data-w="96"></i></div></div>
+<div class="stat"><label><span>Calm</span><span>94</span></label><div class="bar"><i data-w="94"></i></div></div>
+<div class="moves">
+<div class="move"><em>Move 01</em><b>🪽 Pearl Glide</b><small>KIKO glides across the crystal grid on a ribbon of pearl light.</small></div>
+<div class="move"><em>Move 02</em><b>✨ Tail Glow</b><small>Her tail flares warm and bright, restoring her glow.</small></div>
+<div class="move"><em>Move 03</em><b>🔔 Crystal Chime</b><small>Hanging gems ring together. Scrambled sprites forget to be grumpy.</small></div>
+<div class="move"><em>Ultimate</em><b>🌸 Data-Petal Bloom</b><small>A storm of glowing data-petals unscrambles everything it touches.</small></div>
+</div>
+</div></div>
+
+<section id="battle">
+<h2 class="sec-title">⚔️ Play the RPG Battle</h2>
+<p class="sec-sub">A Static Sprite has scrambled the Crystal Path. KIKO does not destroy — she <b>unscrambles</b>. Bring its Static to zero and watch it bloom.</p>
+<div class="arena">
+<img class="arena-bg" src="assets/crystal.webp" alt="The Crystal Path arena">
+<div class="hud kiko"><b>KIKO</b><small>Lv. 7 · Guardian</small><div class="hp"><i id="kikoHpBar"></i></div><div class="hpnum" id="kikoHpNum">HP 100 / 100</div><div class="bloom"><i id="bloomBar"></i></div><div class="hpnum" id="bloomNum">Bloom 25%</div></div>
+<div class="hud enemy"><b>STATIC SPRITE</b><small>Lv. 5 · Scrambled</small><div class="hp"><i id="enemyHpBar"></i></div><div class="hpnum" id="enemyHpNum">Static 90 / 90</div></div>
+<div class="fighter bob" id="kikoFighter"><img src="assets/sprite.png" alt="KIKO"></div>
+<div class="fighter bob" id="enemyFighter"><img src="assets/enemy.webp" alt="The Static Sprite"></div>
+</div>
+<div class="battle-ui">
+<div id="log">The Static Sprite fizzles on the Crystal Path, scrambling the hanging gems. KIKO steps forward, tail glowing. Choose a move!</div>
+<div class="actions">
+<button data-move="glide">🪽 Pearl Glide<small>14–20 unscramble</small></button>
+<button data-move="chime">🔔 Crystal Chime<small>10–16 · may calm</small></button>
+<button data-move="glow" class="heal">✨ Tail Glow<small>restore 16–24 HP</small></button>
+<button data-move="bloom" class="big" id="bloomBtn">🌸 Data-Petal Bloom<small>needs 100% Bloom</small></button>
+</div>
+<div class="utility"><button id="restart">↻ Restart battle</button><button id="soundBtn">🔊 Sound: on</button></div>
+</div>
+</section>
+
+<section>
+<h2 class="sec-title">🎒 Battle Items</h2>
+<p class="sec-sub">Separate collectible items, in the Synodic Games artifact tradition.</p>
+<div class="items">
+<div class="item"><img src="assets/crystal_item.webp" alt="Hanging crystal of the Crystal Path"><div>
+<div class="rarity">Rare · Arena Relic</div><h3>💎 Crystal of the Path</h3>
+<p>One of the hanging gems that light the Crystal Path. When KIKO rings them together — Crystal Chime — scrambled data remembers its shape.</p></div></div>
+<div class="item"><img src="assets/ring_item.webp" alt="KIKO's glowing tail ring"><div>
+<div class="rarity">Signature · Guardian Gear</div><h3>✨ Tail Glow Ring</h3>
+<p>The ring of pearl-cyan light KIKO raises in battle. It is not a weapon. It is a lantern — and static cannot stay scrambled inside lantern light.</p></div></div>
+</div></section>
+
+<section>
+<h2 class="sec-title">🌅 Where the Battle Began</h2>
+<p class="sec-sub">The original Crystal Path — KIKO from behind, entering the level — and the battle it became.</p>
+<div class="origin">
+<figure><img src="assets/crystal.webp" alt="Original Crystal Path image"><figcaption>The Crystal Path · Original</figcaption></figure>
+<figure><img src="assets/battle.webp" alt="Crystal Path RPG battle scene"><figcaption>The Crystal Path · RPG Battle</figcaption></figure>
+</div></section>
+
+<section><div class="lore">
+<h2 style="font-size:28px;margin-bottom:14px">📖 The Guardian's Story</h2>
+<p>Before there was a crew, there was a garden — and <b>KIKO</b> was already there. The pearlescent cyber-fox walked the floating islands of the Vapor-Garden, keeping the fiber-optic cherry trees lit and the data-petals falling soft.</p>
+<p>Then a new hero arrived: <b>Pink Lemonade Panda</b>, with Sippy and Sprout beside her. The garden did not lose its guardian that day. It gained a family. KIKO joined the crew of four — guardian of District 07, and a playable hero in her own right, gliding where PLP bounces.</p>
+<p>But the Crystal Path is KIKO's oldest road, and lately something has been scrambling it: <b>Static Sprites</b>, little knots of grumpy, tangled data. KIKO never fights to destroy them. She glides, she chimes the crystals, she blooms her petals — and the static untangles into light. Every sprite she calms becomes part of the garden again.</p>
+<p><b>That is the Guardian's way: nobody is defeated. Everybody is unscrambled.</b></p>
+</div></section>
+
+<footer>
+<div class="mark">SYNODIC GAMES</div>
+<div>Developed by Synodic Games · Pink Lemonade Panda — Soft &amp; Kawaii</div>
+<small>KIKO · Crystal Path Battle Edition · NFT-style collectible presentation — not minted, not on any blockchain, no sale or ownership claim.<br>Concept presentation v1.0 · Nothing here is for sale.</small>
+</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const log=$('log'),kF=$('kikoFighter'),eF=$('enemyFighter');
+let S,sound=true,AC=null;
+function reset(){S={k:100,e:90,bloom:25,busy:false,over:false,calm:0};render();
+log.textContent='The Static Sprite fizzles on the Crystal Path, scrambling the hanging gems. KIKO steps forward, tail glowing. Choose a move!';
+eF.style.filter='';kF.style.filter='';setBtns(false);}
+function render(){$('kikoHpBar').style.width=Math.max(S.k,0)+'%';$('enemyHpBar').style.width=Math.max(S.e/90*100,0)+'%';
+$('kikoHpNum').textContent='HP '+Math.max(S.k,0)+' / 100';$('enemyHpNum').textContent='Static '+Math.max(S.e,0)+' / 90';
+$('bloomBar').style.width=S.bloom+'%';$('bloomNum').textContent='Bloom '+S.bloom+'%';
+$('bloomBtn').disabled=S.busy||S.over||S.bloom<100;}
+function setBtns(off){document.querySelectorAll('[data-move]').forEach(b=>{if(b.id!=='bloomBtn')b.disabled=off;});render();}
+function tone(f,t=0.16,type='sine',g=0.06){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,AC.currentTime);
+v.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+t);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+t);}catch(e){}}
+function chime(notes){notes.forEach((f,i)=>setTimeout(()=>tone(f,0.28,'sine',0.055),i*95));}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function anim(el,cls,ms=650){el.classList.remove('bob');el.classList.add(cls);setTimeout(()=>{el.classList.remove(cls);el.classList.add('bob');},ms);}
+function sparkle(el){el.classList.add('glowpulse');setTimeout(()=>el.classList.remove('glowpulse'),900);}
+function move(kind){
+ if(S.busy||S.over)return;S.busy=true;setBtns(true);
+ let msg='';
+ if(kind==='glide'){const d=rnd(14,20);S.e-=d;S.bloom=Math.min(100,S.bloom+25);anim(kF,'dash');setTimeout(()=>anim(eF,'shake',500),300);
+  chime([659,880,1175]);msg='🪽 KIKO uses Pearl Glide! A ribbon of pearl light unscrambles '+d+' Static.';}
+ if(kind==='chime'){const d=rnd(10,16);S.e-=d;S.bloom=Math.min(100,S.bloom+30);sparkle(kF);setTimeout(()=>anim(eF,'shake',500),250);
+  chime([1047,1319,1568,2093]);const calmed=Math.random()<0.45;if(calmed)S.calm=1;
+  msg='🔔 Crystal Chime! The hanging gems ring together — '+d+' Static untangled.'+(calmed?' The Sprite looks sleepy and calm…':'');}
+ if(kind==='glow'){const h=rnd(16,24);S.k=Math.min(100,S.k+h);S.bloom=Math.min(100,S.bloom+15);sparkle(kF);
+  chime([523,784,1047]);msg='✨ Tail Glow! Warm lantern light restores '+h+' HP to KIKO.';}
+ if(kind==='bloom'){const d=rnd(24,34);S.e-=d;S.bloom=0;anim(kF,'dash',800);sparkle(kF);setTimeout(()=>{anim(eF,'shake',700);sparkle(eF);},350);
+  chime([784,988,1175,1568,2093]);msg='🌸 DATA-PETAL BLOOM! A storm of glowing petals unscrambles '+d+' Static at once!';}
+ log.textContent=msg;render();
+ setTimeout(()=>{if(S.e<=0)return win();enemyTurn();},1050);
+}
+function enemyTurn(){
+ if(S.calm>0){S.calm=0;log.textContent='💤 The Static Sprite is too calm to scramble. It hums a tiny, sleepy hum.';chime([392,330]);
+  S.busy=false;setBtns(false);return;}
+ const moves=[['Static Nudge',rnd(7,12)],['Pixel Pout',rnd(9,14)],['Scramble Spark',rnd(11,17)]];
+ const [name,d]=moves[rnd(0,2)];S.k-=d;anim(eF,'dash-back');setTimeout(()=>anim(kF,'shake',500),300);
+ chime([220,185]);log.textContent='🌀 The Static Sprite uses '+name+'! KIKO takes '+d+' static. Her glow holds strong.';render();
+ setTimeout(()=>{if(S.k<=0)return lose();S.busy=false;setBtns(false);},950);
+}
+function win(){S.over=true;S.busy=false;eF.style.filter='brightness(1.35) saturate(1.4) drop-shadow(0 0 30px #ffb7dd)';sparkle(kF);sparkle(eF);
+ chime([523,659,784,1047,1319,1568]);
+ log.textContent='🌸 The last static untangles into light! The Sprite blooms pink and happy — it was never a monster, just scrambled. KIKO earned the Crystal Petal! 🏆 Battle complete — nobody defeated, everybody unscrambled.';
+ setBtns(true);}
+function lose(){S.over=true;S.busy=false;kF.style.filter='saturate(.55) brightness(.92)';chime([392,330,262]);
+ log.textContent='💤 KIKO sits down on the warm crystal path to rest. The Sprite fizzles… almost sorry. Tap Restart and glide again, Guardian.';
+ setBtns(true);}
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.move)));
+$('restart').addEventListener('click',reset);
+$('soundBtn').addEventListener('click',e=>{sound=!sound;e.target.textContent=sound?'🔊 Sound: on':'🔇 Sound: off';if(sound)chime([880,1175]);});
+/* tilt card */
+const tilt=$('tilt');
+tilt.parentElement.addEventListener('pointermove',e=>{const r=tilt.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+tilt.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg) scale(1.02)`;});
+tilt.parentElement.addEventListener('pointerleave',()=>tilt.style.transform='');
+/* stat bars + petals */
+requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'));
+const colors=['#ffb7dd','#a9f2ec','#e3c8ff','#ffe9a8'];
+for(let i=0;i<26;i++){const p=document.createElement('div');p.className='petal';
+const s=7+Math.random()*11;p.style.width=p.style.height=s+'px';p.style.left=Math.random()*100+'vw';
+p.style.background=colors[i%4];p.style.animationDuration=(9+Math.random()*10)+'s';
+p.style.animationDelay=(-Math.random()*14)+'s';document.body.appendChild(p);}
+reset();
+</script></body></html>
